@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ichie サポート</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap");
+
+        body {
+            font-family: "Noto Sans JP", "Inter", sans-serif;
+            --main-color: #d7c49e;
+            /* アイコンの淡い黄土色・ベージュトーン */
+            --bg-light: #faf8f3;
+        }
+
+        h1,
+        h2,
+        summary {
+            font-weight: 700;
+        }
+
+        details>summary {
+            cursor: pointer;
+        }
+
+        details[open]>summary~* {
+            animation: sweep 0.35s ease-in-out;
+        }
+
+        @keyframes sweep {
+            0% {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .lang-btn {
+            padding: 0.45rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .lang-btn.active {
+            background-color: var(--main-color);
+            color: white;
+        }
+
+        .lang-btn:not(.active) {
+            background-color: #eae7df;
+            color: #6b6b6b;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen" style="background-color: var(--bg-light); color: #444;">
+
+    <div class="container mx-auto max-w-4xl p-4 sm:p-8">
+        <div class="p-6 sm:p-10 rounded-xl shadow-sm" style="background-color: white;">
+
+            <div class="text-right mb-6">
+                <div class="inline-flex space-x-2">
+                    <button id="btn-ja" class="lang-btn active">日本語</button>
+                    <button id="btn-en" class="lang-btn">English</button>
+                </div>
+            </div>
+
+            <!-- 日本語 -->
+            <div id="lang-ja">
+                <div class="text-center mb-10">
+                    <h1 class="text-3xl sm:text-4xl font-bold">ichie サポート</h1>
+                    <p class="mt-2 text-gray-600">ご利用ありがとうございます。アプリに関する情報をご案内します。</p>
+                </div>
+
+                <div class="space-y-10">
+                    <div>
+                        <h2 class="text-xl font-semibold border-l-4 pl-4 mb-4" style="border-color: var(--main-color);">
+                            よくあるご質問（FAQ）</h2>
+
+                        <div class="space-y-4">
+                            <details class="rounded-lg p-4" style="background-color: var(--bg-light);">
+                                <summary class="font-semibold text-lg" style="color: var(--main-color);">Q.
+                                    毎日届く画像はユーザーごとに異なりますか？</summary>
+                                <p class="mt-3 pt-3 border-t text-gray-700">
+                                    現在は同一日の画像は全ユーザー共通です。将来的にパーソナル生成にも対応予定です。
+                                </p>
+                            </details>
+
+                            <details class="rounded-lg p-4" style="background-color: var(--bg-light);">
+                                <summary class="font-semibold text-lg" style="color: var(--main-color);">Q.
+                                    過去の画像はどこまで保存できますか？</summary>
+                                <p class="mt-3 pt-3 border-t text-gray-700">
+                                    サーバーに無制限に保存され、アプリ内ギャラリーから全て閲覧できます。
+                                </p>
+                            </details>
+
+                            <details class="rounded-lg p-4" style="background-color: var(--bg-light);">
+                                <summary class="font-semibold text-lg" style="color: var(--main-color);">Q. 通知が届かない
+                                </summary>
+                                <p class="mt-3 pt-3 border-t text-gray-700">
+                                    お使いのデバイスで「ichie」の通知が許可されているかご確認ください。
+                                </p>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xl font-semibold border-l-4 pl-4 mb-4" style="border-color: var(--main-color);">
+                            お問い合わせ</h2>
+                        <p class="text-gray-700">
+                            不具合報告・ご要望などがございましたら、以下のメールアドレスへご連絡ください。
+                        </p>
+                        <div class="mt-4 text-center">
+                            <a href="mailto:masaki.cho.1107@gmail.com"
+                                class="inline-block text-white font-bold py-3 px-6 rounded-lg"
+                                style="background-color: var(--main-color);">
+                                masaki.cho.1107@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xl font-semibold border-l-4 pl-4 mb-4" style="border-color: var(--main-color);">
+                            関連リンク</h2>
+                        <a href="./terms.html" style="color: var(--main-color);" class="hover:underline">利用規約はこちら</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 英語 -->
+            <div id="lang-en" style="display:none;">
+                <div class="text-center mb-10">
+                    <h1 class="text-3xl sm:text-4xl font-bold">ichie Support</h1>
+                    <p class="mt-2 text-gray-600">Thank you for using our app. Here is helpful information.</p>
+                </div>
+
+                <div class="space-y-10">
+                    <div>
+                        <h2 class="text-xl font-semibold border-l-4 pl-4 mb-4" style="border-color: var(--main-color);">
+                            FAQ</h2>
+
+                        <details class="rounded-lg p-4" style="background-color: var(--bg-light);">
+                            <summary class="font-semibold text-lg" style="color: var(--main-color);">Q. Are the daily
+                                images unique per user?</summary>
+                            <p class="mt-3 pt-3 border-t text-gray-700">
+                                Currently, all users receive the same image for each day. Personalized images may be
+                                supported in future updates.
+                            </p>
+                        </details>
+
+                        <details class="rounded-lg p-4" style="background-color: var(--bg-light);">
+                            <summary class="font-semibold text-lg" style="color: var(--main-color);">Q. How long are
+                                past images stored?</summary>
+                            <p class="mt-3 pt-3 border-t text-gray-700">
+                                They are stored on the server without any limit and can all be viewed from the in-app
+                                gallery.
+                            </p>
+                        </details>
+
+                        <details class="rounded-lg p-4" style="background-color: var(--bg-light);">
+                            <summary class="font-semibold text-lg" style="color: var(--main-color);">Q. Notifications
+                                are not received</summary>
+                            <p class="mt-3 pt-3 border-t text-gray-700">
+                                Please ensure notifications for "ichie" are enabled on your device.
+                            </p>
+                        </details>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xl font-semibold border-l-4 pl-4 mb-4" style="border-color: var(--main-color);">
+                            Contact</h2>
+                        <p class="text-gray-700">Feel free to contact us using the email below.</p>
+                        <div class="mt-4 text-center">
+                            <a href="mailto:masaki.cho.1107@gmail.com"
+                                class="inline-block text-white font-bold py-3 px-6 rounded-lg"
+                                style="background-color: var(--main-color);">
+                                masaki.cho.1107@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xl font-semibold border-l-4 pl-4 mb-4" style="border-color: var(--main-color);">
+                            Related Links</h2>
+                        <a href="./terms.html" style="color: var(--main-color);" class="hover:underline">Terms of
+                            Service</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-sm text-gray-400 mt-12 pt-6 border-t">© 2025 Masaki Cho</div>
+        </div>
+    </div>
+
+    <script>
+        const btnJa = document.getElementById("btn-ja");
+        const btnEn = document.getElementById("btn-en");
+        const ja = document.getElementById("lang-ja");
+        const en = document.getElementById("lang-en");
+
+        btnJa.onclick = () => {
+            ja.style.display = "block";
+            en.style.display = "none";
+            btnJa.classList.add("active");
+            btnEn.classList.remove("active");
+        };
+
+        btnEn.onclick = () => {
+            ja.style.display = "none";
+            en.style.display = "block";
+            btnEn.classList.add("active");
+            btnJa.classList.remove("active");
+        };
+    </script>
+</body>
+
+</html>
